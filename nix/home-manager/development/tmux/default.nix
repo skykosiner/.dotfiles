@@ -26,7 +26,7 @@ in
       set -g pane-active-border-style "fg=#171717"
 
       set-option -g status-interval 1
-      set -g status-right "#(pomo) #(toggl-cli status)"
+      set -g status-right "#(pomo)"
       set-option -g status-right-length 100
 
       set -g status-position top
