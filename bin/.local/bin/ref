@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -gt 0 ]]; then
+    query="$*"
+elif [[ ! -t 0 ]]; then
+    query=$(cat)
+else
+  echo "Usage: $0 <search query or URL>" >&2
+  exit 1
+fi
+
+query=$(echo "$query" | xargs)
+response=$(curl -sSfG "https://www.mybib.com/api/autocite/search" --data-urlencode "q=$query")
+
+if [[ $(jq '.results | length' <<< "$response") -eq 0 ]]; then
+  echo "No citation results found for: $*" >&2
+  exit 1
+fi
+
+jq -r '
+  .results[0].metadata |
+  "\(.title // "Untitled"). (\(.issued.year // "n.d.")). In: \(.containerTitle // "Unknown Source"). [online] Available at: \(.url // "No URL")"
+' <<< "$response"
