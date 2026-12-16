@@ -317,6 +317,12 @@ in
     options = cifsOptions;
   };
 
+  fileSystems."/mnt/expansion" = {
+    device = "//10.0.0.36/Expansion";
+    fsType = "cifs";
+    options = cifsOptions;
+  };
+
   fileSystems."/mnt/ssd" = {
     device = "//10.0.0.36/T7";
     fsType = "cifs";
